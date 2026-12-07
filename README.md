@@ -88,6 +88,16 @@ Each zone also gets a binary sensor, named `{ultrasync_integration}_{zone name}`
 
 To show a zone as a door, window or motion sensor (so it reads Open / Closed or Detected / Clear), open the binary sensor's settings and change **Show as**.
 
+### Fault Binary Sensors
+
+These turn on when the panel, or one of its sensors, reports a problem. The `faults` attribute lists what it reported.
+
+- `binary_sensor.ultrasync_battery`: A low battery, such as the panel's backup battery
+- `binary_sensor.ultrasync_tamper`: The panel or a sensor has been tampered with
+- `binary_sensor.ultrasync_system_fault`: Any fault, including the two above
+
+**Note:** After Home Assistant starts, they can show as `Unknown` until something changes on the panel, such as a door opening or someone walking past a motion sensor. NX-596 panels only report problems with their sensors.
+
 ### Alarm Control Panel
 
 Each area on your panel also gets an alarm control panel entity, named `{ultrasync_integration}_{area name}` (for example `alarm_control_panel.ultrasync_area_1`). It works with Home Assistant's built-in alarm panel card, so no custom card or template is needed.
