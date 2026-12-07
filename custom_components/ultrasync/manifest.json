@@ -5,7 +5,7 @@
   "version": "1.4.2",
   "documentation": "https://github.com/caronc/ha-ultrasync",
   "issue_tracker": "https://github.com/caronc/ha-ultrasync/issues",
-  "requirements": ["ultrasync==1.1.0"],
+  "requirements": ["https://github.com/BeauGiles/ultrasync/archive/9cd5dc4872e59c7fba14f42a92b23fbcf80f5a36.zip#ultrasync==1.1.0.post1"],
   "codeowners": ["@caronc"],
   "config_flow": true,
   "categories": ["security_safety.alarm_systems"]
