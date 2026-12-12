@@ -54,6 +54,10 @@ class UltraSyncDataUpdateCoordinator(DataUpdateCoordinator):
         # The areas from the last successful poll (used by the alarm panels)
         self.areas = []
 
+        # The panel's own faults from the last successful poll, or None if it
+        # hasn't reported them yet
+        self.system_faults = None
+
         # The panel read currently running in a worker thread (if any)
         self._poll = None
 
@@ -110,6 +114,7 @@ class UltraSyncDataUpdateCoordinator(DataUpdateCoordinator):
         if details:
             # Keep the latest areas for the alarm panels
             self.areas = details["areas"]
+            self.system_faults = details.get("system_faults")
 
             async_dispatcher_send(
                 self.hass,
